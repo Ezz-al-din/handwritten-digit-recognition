@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖐️ Digit Recognition App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖐️ Digit Recognition</h1>
+            <p>Draw a number (0-9) and let AI predict it!</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="280" height="280"></canvas>
+                <div class="canvas-controls">
+                    <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+                    <button id="predictBtn" class="btn btn-primary">🔮 Predict</button>
+                </div>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <h2>📊 Prediction Result</h2>
+                <div class="prediction-display">
+                    <div class="predicted-digit" id="predictedDigit">-</div>
+                    <div class="confidence" id="confidence">-</div>
+                </div>
+                <div class="probability-bars" id="probabilityBars"></div>
+            </div>
+
+            <div class="upload-section">
+                <h3>📁 Or Upload an Image</h3>
+                
+                <!-- Hidden native input (your CSS already hides this) -->
+                <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/jpg" />
+                
+                <!-- This label acts as your clickable gradient button -->
+                <label for="imageUpload" class="upload-label">📂 Choose Image File</label>
+                
+                <!-- Preview container -->
+                <div id="uploadPreview" class="upload-preview"></div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Predicting...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with CNN + FastAPI + TensorFlow</p>
+            <p>Model: MNIST Dataset (0-9 digits)</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
